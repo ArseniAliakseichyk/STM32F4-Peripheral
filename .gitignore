@@ -1,0 +1,19 @@
+# Build output
+build/
+mx.scratch
+*.elf
+*.bin
+*.hex
+*.map
+*.list
+
+# Compiler intermediates
+*.o
+*.obj
+*.d
+*.su
+
+# Editor / tooling
+.cache/
+compile_commands.json
+.DS_Store
