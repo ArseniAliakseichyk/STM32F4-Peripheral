@@ -1,0 +1,18 @@
+# Mirror of the GitHub Actions build, for a self-hosted GitLab runner.
+stages:
+  - build
+
+firmware:
+  stage: build
+  image: ubuntu:24.04
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y gcc-arm-none-eabi cmake make
+  script:
+    - cmake -B build -G "Unix Makefiles" --toolchain cmake/gcc-arm-none-eabi.cmake -DCMAKE_BUILD_TYPE=Debug
+    - cmake --build build -j
+    - arm-none-eabi-size build/STM32F4-Peripheral.elf
+  artifacts:
+    paths:
+      - build/STM32F4-Peripheral.elf
+    expire_in: 1 week
